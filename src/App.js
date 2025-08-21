@@ -1,23 +1,17 @@
-import logo from './logo.svg';
-import './App.css';
-
+import React, { useState, useEffect } from "react";
+import Calendar from "./components/Calendar";
+import eventsData from "./data/events.json";
+import holidays from "./data/holidays.json";
 function App() {
+  const [events, setEvents] = useState([]);
+
+  useEffect(() => {
+    setEvents(eventsData);
+  }, []);
+
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
+    <div className="min-h-screen bg-black-900 flex justify-center items-center p-6">
+     <Calendar events={events} holidays={holidays} />;
     </div>
   );
 }
